@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Learning Journey</title>
+  {% load static %}
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Link to main stylesheet -->
+  <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+</head>
+<body>
+  <!-- Main Page Heading -->
+  <h1>🚀 My Learning Journey</h1>
+
+  <!-- Admin Proof Section -->
+  <div class="admin-proof">
+    <h2>🛠️ Admin Proof</h2>
+    <p>Below are screenshots from Django Admin showing data used in this website:</p>
+    <div class="admin-images">
+      <!-- Screenshot for About Me -->
+      <div class="admin-image">
+        <h3>About Me</h3>
+        <img src="{% static 'images/aboutme_admin.png' %}" alt="About Me Admin Screenshot">
+      </div>
+      <!-- Screenshot for Learning Journey -->
+      <div class="admin-image">
+        <h3>Learning Journey</h3>
+        <img src="{% static 'images/journey_admin.png' %}" alt="Learning Journey Admin Screenshot">
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Card Section -->
+  <div class="welcome-card">
+    <h2>🎉 Welcome to My Learning Journey!</h2>
+    <p>Here you will explore all the technologies I am learning: 
+      <span>🌐 HTML</span>, 
+      <span>🎨 CSS</span>, 
+      <span>⚡ JavaScript</span>.
+    </p>
+    <p>Each entry is dynamically managed via Django Admin 🛠️.</p>
+  </div>
+
+  <!-- Learning Journey Table -->
+  {% if journeys %}
+  <table>
+    <thead>
+      <tr>
+        <th>📄 Title</th>
+        <th>📝 Summary</th>
+        <th>⚡ Content</th>
+        <th>📅 Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for journey in journeys %}
+      <tr>
+        <td>{{ journey.title }}</td>
+        <td>{{ journey.summary|linebreaks }}</td>
+        <td>{{ journey.content|linebreaks }}</td>
+        <td>{{ journey.created|date:"F j, Y, g:i a" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <!-- Message if no journeys are found -->
+  <p>No learning journey entries found. Please add some via the admin panel.</p>
+  {% endif %}
+
+  <!-- Navigation to About Me page -->
+  <p><a href="{% url 'kdJourney:about_me' %}">Go to About Me →</a></p>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>© 2025 Kinzang Dema | Connect with me:</p>
+    <!-- Social Media Icons -->
+    <div class="social-icons">
+      <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:youremail@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
